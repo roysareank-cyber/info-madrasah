@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPDATE SEPUTAR MADRASAH - Saluran Informasi Pendidikan</title>
+  <title>Administrasi Kamad Pro - KEMENAG RI 2026/2027</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -16,12 +16,13 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            wa: {
-              dark: '#075E54',
-              teal: '#128C7E',
-              green: '#25D366',
-              light: '#DCF8C6',
-              bg: '#EFEAE2',
+            kemenag: {
+              dark: '#063B27',
+              sidebar: '#0A4730',
+              card: '#0E5A3E',
+              gold: '#E2C974',
+              goldHover: '#D4B85E',
+              bg: '#F2F5F3',
             },
           },
         },
@@ -29,402 +30,259 @@
     };
   </script>
   <style>
-    /* Sembunyikan scrollbar horizontal pada chip kategori */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Animasi muncul halus */
+    /* Kustomisasi scrollbar halus */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade {
-      animation: fadeIn 0.25s ease-out;
+    .animate-fade { animation: fadeIn 0.25s ease-out; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+<body class="bg-kemenag-bg text-slate-800 font-sans antialiased overflow-x-hidden">
 
-  <!-- Container Utama (Mobile-First, terpusat di layar lebar) -->
-  <div class="min-h-screen max-w-2xl mx-auto bg-[#F0F2F5] shadow-xl flex flex-col relative">
+  <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- ================= HEADER SALURAN ================= -->
-    <header class="sticky top-0 z-30 bg-wa-dark text-white shadow-md">
-      <div class="px-4 py-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Avatar Saluran -->
-          <div class="w-11 h-11 rounded-full bg-white text-wa-dark flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm border-2 border-wa-green">
-            USM
+    <!-- ================= HEADER MOBILE ================= -->
+    <div class="lg:hidden no-print bg-kemenag-dark text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-kemenag-gold text-kemenag-dark flex items-center justify-center font-extrabold text-sm">
+          K
+        </div>
+        <div>
+          <div class="text-[10px] text-kemenag-gold font-bold leading-none">KEMENAG RI 2026/2027</div>
+          <div class="text-sm font-extrabold leading-tight">Administrasi Kamad Pro</div>
+        </div>
+      </div>
+      <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Overlay Sidebar Mobile -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-kemenag-dark text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
+      <div class="overflow-y-auto flex-1 px-4 py-5 space-y-5">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-kemenag-gold to-amber-500 text-kemenag-dark flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4.5l1.12 2.27 2.5.36-1.81 1.77.43 2.49L12 12.22l-2.24 1.17.43-2.49-1.81-1.77 2.5-.36L12 6.5z"/>
+            </svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">
-                UPDATE SEPUTAR MADRASAH
-              </h1>
-              <!-- Ikon Centang Terverifikasi -->
-              <svg class="w-4 h-4 text-wa-green shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Terverifikasi">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-              </svg>
-            </div>
-            <p class="text-[11px] sm:text-xs text-emerald-100 truncate">
-              Saluran Informasi Pendidikan Madrasah • <span id="followerLabel">75 rb pengikut</span>
-            </p>
+            <p class="text-[10px] font-bold tracking-wider text-kemenag-gold uppercase">KEMENAG RI 2026/2027</p>
+            <h1 class="text-sm font-extrabold truncate">Administrasi Kamad Pro</h1>
           </div>
         </div>
 
-        <!-- Tombol Ikuti / Mengikuti -->
-        <button
-          id="followBtn"
-          type="button"
-          class="shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all active:scale-95 bg-wa-green text-slate-900 hover:bg-emerald-300 shadow-sm"
-        >
-          Ikuti
-        </button>
+        <!-- Info Profil Madrasah di Sidebar -->
+        <div class="rounded-2xl bg-kemenag-card/80 border border-white/10 p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white text-kemenag-dark flex items-center justify-center shrink-0 font-bold text-xs shadow-sm">
+            MI
+          </div>
+          <div class="min-w-0">
+            <p id="sbMadrasah" class="text-xs font-bold text-white truncate">MIS Al-Falah</p>
+            <p id="sbKamad" class="text-[11px] text-emerald-200 truncate">RUWAIDI, S.Pd</p>
+          </div>
+        </div>
+
+        <!-- Navigasi Menu -->
+        <nav class="space-y-4">
+          <div>
+            <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300/70 mb-1.5">Menu Utama</p>
+            <div class="space-y-1">
+              <button data-view="dashboard" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all bg-kemenag-gold text-kemenag-dark shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Dashboard</span>
+              </button>
+              <button data-view="profil" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+                <span>Profil Madrasah</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300/70 mb-1.5">Administrasi Inti</p>
+            <div class="space-y-1">
+              <button data-view="kom" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>KOM &amp; P5RA</span>
+              </button>
+              <button data-view="erkam" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>EDM &amp; e-RKAM</span>
+              </button>
+              <button data-view="ekinerja" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>E-Kinerja &amp; SIMPATIKA</span>
+              </button>
+              <button data-view="sop" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span>SOP &amp; PKKM</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300/70 mb-1.5">Layanan &amp; Bonus</p>
+            <div class="space-y-1">
+              <button data-view="ppdbm" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                <span>PPDBM 2026/2027</span>
+              </button>
+              <button data-view="slide" class="menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+                <span>Slide Rapat</span>
+              </button>
+            </div>
+          </div>
+        </nav>
       </div>
 
-      <!-- Baris Tautan Langsung ke Saluran WhatsApp Resmi -->
-      <div class="bg-wa-teal/90 px-4 py-2 flex items-center justify-between gap-2 text-xs">
-        <span class="text-emerald-50 truncate">
-          Siaran satu arah • Info EMIS, GTK, PDUM &amp; Kemenag
-        </span>
-        <a
-          href="https://whatsapp.com/channel/0029Vb3wOOiCsU9REUd00R37"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/15 hover:bg-white/25 px-3 py-1 font-semibold text-white transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.4 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.13.08.72-.16 1.4z"/>
-          </svg>
-          Buka di WA
-        </a>
+      <!-- Tombol Bawah Sidebar: Export / Import / Reset -->
+      <div class="p-4 border-t border-white/10 space-y-2 bg-kemenag-dark">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportJsonBtn" type="button" class="rounded-lg bg-kemenag-gold hover:bg-kemenag-goldHover text-kemenag-dark px-2.5 py-2 text-[11px] font-bold transition-colors">
+            ↓ Export JSON
+          </button>
+          <label class="rounded-lg bg-white/10 hover:bg-white/20 text-white px-2.5 py-2 text-[11px] font-bold text-center cursor-pointer transition-colors">
+            ↑ Import JSON
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <button id="resetDataBtn" type="button" class="w-full rounded-lg border border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 px-3 py-2 text-[11px] font-semibold transition-colors">
+          Reset Data Bawaan
+        </button>
       </div>
-    </header>
+    </aside>
 
     <!-- ================= KONTEN UTAMA ================= -->
-    <main class="flex-1 pb-24">
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="no-print bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <h2 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-kemenag-dark truncate">Dashboard Madrasah</h2>
+        <span class="hidden sm:inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+          Madrasah Maju, Bermutu, Mendunia
+        </span>
+      </header>
 
-      <!-- VIEW 1: SIARAN (FEED) -->
-      <section id="view-feed" class="animate-fade">
-        <!-- Pencarian & Chip Kategori -->
-        <div class="sticky top-[104px] z-20 bg-[#F0F2F5]/95 backdrop-blur-sm border-b border-slate-200 px-4 pt-3 pb-2.5 space-y-2.5">
-          <!-- Kotak Pencarian -->
-          <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
-            </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Cari pengumuman (EMIS, GTK, PDUM, Kemenag...)"
-              class="w-full rounded-xl bg-white border border-slate-200 pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-wa-teal focus:border-wa-teal shadow-sm"
-            />
-            <button
-              id="clearSearchBtn"
-              type="button"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-              aria-label="Hapus pencarian"
-            >
-              ✕
-            </button>
-          </div>
-
-          <!-- Chip Kategori Horizontal -->
-          <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <!-- Dirender otomatis oleh JavaScript -->
-          </div>
-        </div>
-
-        <!-- Daftar Kartu Pengumuman -->
-        <div id="feedList" class="p-4 space-y-3.5">
-          <!-- Dirender otomatis oleh JavaScript -->
-        </div>
-      </section>
-
-      <!-- VIEW 2: TERSIMPAN (BOOKMARK) -->
-      <section id="view-saved" class="hidden p-4 space-y-3.5 animate-fade">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <h2 class="text-base font-extrabold text-slate-900">Siaran Tersimpan</h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Pengumuman penting yang Anda tandai dengan ikon bookmark tersimpan di sini.
-          </p>
-        </div>
-        <div id="savedList" class="space-y-3.5">
-          <!-- Dirender otomatis oleh JavaScript -->
-        </div>
-      </section>
-
-      <!-- VIEW 3: ADMIN REDAKSI -->
-      <section id="view-admin" class="hidden p-4 space-y-4 animate-fade">
-        <!-- Form Tambah Pengumuman -->
-        <form id="adminForm" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
-          <div class="border-b border-slate-100 pb-2.5">
-            <h2 class="text-base font-extrabold text-wa-dark">Panel Admin Redaksi</h2>
-            <p class="text-xs text-slate-500">
-              Terbitkan siaran baru langsung ke halaman Siaran. Semua data tersimpan di perangkat Anda (localStorage).
-            </p>
-          </div>
-
-          <div>
-            <label for="postTitle" class="block text-xs font-bold text-slate-700 mb-1">Judul Pengumuman *</label>
-            <input
-              id="postTitle"
-              type="text"
-              required
-              placeholder="Contoh: Jadwal Pemutakhiran Data EMIS Semester Genap"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-wa-teal"
-            />
-          </div>
-
-          <div>
-            <label for="postCategory" class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
-            <select
-              id="postCategory"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-wa-teal"
-            >
-              <!-- Diisi otomatis oleh JavaScript -->
-            </select>
-          </div>
-
-          <div>
-            <label for="postBody" class="block text-xs font-bold text-slate-700 mb-1">Isi Pengumuman *</label>
-            <textarea
-              id="postBody"
-              rows="4"
-              required
-              placeholder="Tulis informasi lengkap di sini..."
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-wa-teal"
-            ></textarea>
-          </div>
-
-          <div>
-            <label for="postLink" class="block text-xs font-bold text-slate-700 mb-1">Tautan Lampiran / PDF (Opsional)</label>
-            <input
-              id="postLink"
-              type="url"
-              placeholder="https://drive.google.com/... atau tautan resmi"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-wa-teal"
-            />
-          </div>
-
-          <div class="flex items-center justify-between gap-3 pt-1">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input id="postPinned" type="checkbox" class="w-4 h-4 rounded accent-wa-dark" />
-              <span class="text-xs sm:text-sm font-semibold text-slate-700">Sematkan (Pin) di atas</span>
-            </label>
-
-            <button
-              type="submit"
-              class="rounded-xl bg-wa-dark hover:bg-wa-teal text-white px-5 py-2.5 text-sm font-bold shadow-sm transition-colors active:scale-95"
-            >
-              + Terbitkan
-            </button>
-          </div>
-        </form>
-
-        <!-- Daftar Kelola Pengumuman -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900">Kelola Pengumuman</h3>
-            <span id="adminPostCount" class="text-xs font-semibold text-slate-500">0 siaran</span>
-          </div>
-          <div id="adminPostList" class="divide-y divide-slate-100">
-            <!-- Dirender otomatis oleh JavaScript -->
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= NAVIGASI BAWAH (MOBILE-FRIENDLY) ================= -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
-      <div class="grid grid-cols-3 h-16">
-        <button
-          type="button"
-          data-tab="feed"
-          class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-bold text-wa-dark relative"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l9-7 9 7V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
-          </svg>
-          <span>Siaran</span>
-          <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-12 bg-wa-dark rounded-full"></span>
-        </button>
-
-        <button
-          type="button"
-          data-tab="saved"
-          class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 relative"
-        >
-          <div class="relative">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-            </svg>
-            <span id="savedBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-wa-green text-slate-900 text-[10px] font-extrabold flex items-center justify-center">0</span>
-          </div>
-          <span>Tersimpan</span>
-          <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-12 bg-wa-dark rounded-full"></span>
-        </button>
-
-        <button
-          type="button"
-          data-tab="admin"
-          class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500 relative"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
-          </svg>
-          <span>Admin</span>
-          <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-12 bg-wa-dark rounded-full"></span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- ================= TOAST NOTIFIKASI ================= -->
-    <div
-      id="toast"
-      class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 shadow-lg max-w-[90vw] text-center"
-    ></div>
+      <!-- Area Dinamis Halaman -->
+      <main id="mainContent" class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6 animate-fade">
+        <!-- Dirender otomatis oleh JavaScript -->
+      </main>
+    </div>
   </div>
 
-  <!-- ================= SCRIPT APLIKASI ================= -->
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="no-print pointer-events-none fixed bottom-6 right-6 z-50 hidden rounded-xl bg-slate-900 text-white text-xs font-semibold px-4 py-3 shadow-xl"></div>
+
+  <!-- Modal Konfirmasi Reset (pengganti confirm()) -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900">Reset Data Bawaan?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Semua perubahan pada profil, anggaran e-RKAM, checklist supervisi, RHK, dan pendaftar PPDBM akan dikembalikan ke data awal.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelResetBtn" type="button" class="rounded-xl px-4 py-2 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Batal</button>
+        <button id="confirmResetBtn" type="button" class="rounded-xl px-4 py-2 text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Konfigurasi Kunci localStorage & Konstanta
-    const STORAGE_KEYS = {
-      POSTS: 'usm_posts_v1',
-      FOLLOW: 'usm_is_following_v1',
-      BOOKMARKS: 'usm_bookmarks_v1',
-      USER_REACTIONS: 'usm_user_reactions_v1',
+    const STORAGE_KEY = 'kamad_pro_2026_v1';
+
+    const DEFAULT_DATA = {
+      profil: {
+        nama: 'MIS Al-Falah',
+        kamad: 'RUWAIDI, S.Pd',
+        nip: '19820412 200901 1 004',
+        nsm: '111235290123',
+        npsn: '60719234',
+        tahun: '2026/2027',
+        alamat: 'Lenteng, Kabupaten Sumenep, Jawa Timur',
+        akreditasi: 'A (Unggul)',
+      },
+      checklist: [
+        { id: 1, text: 'Dokumen KOM & P5RA 2026/2027 disahkan', done: true },
+        { id: 2, text: 'Kalender Pendidikan Madrasah & Jadwal KBM', done: true },
+        { id: 3, text: 'EDM & e-RKAM Tahun 2026/2027 terverifikasi', done: true },
+        { id: 4, text: 'SK Pembagian Tugas Guru (TPKM) & SIMPATIKA', done: true },
+        { id: 5, text: 'Bukti Dukung E-Kinerja Kamad', done: false },
+        { id: 6, text: 'Jadwal & Instrumen PKKM / Supervisi', done: false },
+        { id: 7, text: 'SOP Layanan & Tata Tertib Madrasah', done: true },
+        { id: 8, text: 'Buku Induk & Pemutakhiran EMIS 4.0', done: true },
+        { id: 9, text: 'Laporan Pertanggungjawaban (LPJ) BOS', done: true },
+        { id: 10, text: 'Rencana Tindak Lanjut (RTL) Supervisi Pengawas', done: false },
+      ],
+      erkam: [
+        { id: 1, snp: 'Standar Isi', kegiatan: 'Pengembangan Kurikulum KOM & P5RA', sumber: 'BOS Reguler', pagu: 6500000 },
+        { id: 2, snp: 'Standar Proses', kegiatan: 'Pengadaan Buku Teks & Modul Ajar', sumber: 'BOS Reguler', pagu: 14000000 },
+        { id: 3, snp: 'Standar PTK', kegiatan: 'Pelatihan & KKG Guru Madrasah', sumber: 'BOS Kinerja', pagu: 8000000 },
+        { id: 4, snp: 'Standar Sarpras', kegiatan: 'Pemeliharaan Ruang Kelas & Proyektor', sumber: 'BOS Reguler', pagu: 12000000 },
+        { id: 5, snp: 'Standar Penilaian', kegiatan: 'Pelaksanaan Asesmen Madrasah (AM)', sumber: 'Komite', pagu: 5000000 },
+      ],
+      rhk: [
+        { id: 1, peran: 'Kepala Madrasah', indikator: 'Terlaksananya Supervisi Akademik Semester Ganjil & Genap', target: '100% Guru', status: 'Selesai' },
+        { id: 2, peran: 'Kepala Madrasah', indikator: 'Tersusunnya Dokumen EDM & e-RKAM 2026/2027', target: '1 Dokumen', status: 'Selesai' },
+        { id: 3, peran: 'Waka Kurikulum', indikator: 'Penyusunan KOM, P5RA & Jadwal KBM', target: '1 Paket', status: 'Selesai' },
+        { id: 4, peran: 'Guru Kelas/Mapel', indikator: 'Upload Perangkat Ajar & Asesmen Kurikulum Merdeka', target: '12 Modul', status: 'Proses' },
+        { id: 5, peran: 'Bendahara BOS', indikator: 'Pelaporan Realisasi e-RKAM Triwulan I–IV', target: '4 Laporan', status: 'Proses' },
+      ],
+      sop: [
+        { kode: 'SOP-01', nama: 'SOP Layanan Penerimaan Peserta Didik Baru (PPDBM)', skor: 4 },
+        { kode: 'SOP-02', nama: 'SOP Pengelolaan & Pelaporan Dana BOS / e-RKAM', skor: 4 },
+        { kode: 'SOP-03', nama: 'SOP Supervisi Akademik & Evaluasi Kinerja Guru', skor: 3 },
+        { kode: 'SOP-04', nama: 'SOP Pemutakhiran Data EMIS & SIMPATIKA', skor: 4 },
+        { kode: 'SOP-05', nama: 'SOP Penanganan Aduan & Tata Tertib Siswa', skor: 3 },
+      ],
+      kom: {
+        visi: 'Terwujudnya peserta didik madrasah yang berakhlak mulia, cerdas, terampil, berprestasi, dan berwawasan lingkungan.',
+        misi: '1. Menanamkan nilai-nilai keislaman dan karakter Rahmatan lil Alamin.\n2. Melaksanakan pembelajaran aktif, inovatif, dan menyenangkan.\n3. Mengembangkan potensi bakat dan minat siswa melalui ekstrakurikuler.\n4. Meningkatkan tata kelola madrasah berbasis digital.',
+        temaP5RA: 'Kearifan Lokal & Hidup Berkelanjutan (Pengolahan Sampah Organik & Budaya Santun Madrasah)',
+      },
+      ppdbm: [],
     };
 
-    const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb3wOOiCsU9REUd00R37';
-
-    // Daftar 6 kategori + "Semua"
-    const CATEGORIES = [
-      'Semua',
-      'Pendataan Pendidikan Madrasah',
-      'Kepegawaian (GTK)',
-      'Kabar Kemenag',
-      'Inspirasi GTK Kemenag',
-      'Info UP-TO-DATE Lainnya',
-      'Lain-lain',
-    ];
-
-    const REACTION_EMOJIS = ['👍', '❤️', '📌'];
-
-    // Warna badge kategori agar mudah dibedakan
-    const CATEGORY_STYLES = {
-      'Pendataan Pendidikan Madrasah': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      'Kepegawaian (GTK)': 'bg-teal-100 text-teal-800 border-teal-200',
-      'Kabar Kemenag': 'bg-green-100 text-green-800 border-green-200',
-      'Inspirasi GTK Kemenag': 'bg-amber-100 text-amber-800 border-amber-200',
-      'Info UP-TO-DATE Lainnya': 'bg-sky-100 text-sky-800 border-sky-200',
-      'Lain-lain': 'bg-slate-100 text-slate-700 border-slate-200',
-    };
-
-    // Data awal pengumuman (muncul saat pertama kali dibuka)
-    const INITIAL_POSTS = [
-      {
-        id: 'post-1',
-        title: 'Pemutakhiran Data EMIS Madrasah & Konfirmasi Berita Acara Pendataan',
-        category: 'Pendataan Pendidikan Madrasah',
-        body: 'Assalamu’alaikum Wr. Wb.\n\nDiingatkan kepada seluruh Operator EMIS Madrasah (RA, MI, MTs, dan MA) untuk segera menyelesaikan pemutakhiran data peserta didik, rombel, sarana prasarana, serta melakukan Konfirmasi Berita Acara Pendataan (BAP).\n\nPastikan data NISN dan NIK siswa telah valid sebelum batas penutupan.',
-        attachmentUrl: 'https://emis.kemenag.go.id',
-        isPinned: true,
-        createdAt: '2026-12-26T08:00:00+07:00',
-        reactions: { '👍': 184, '❤️': 67, '📌': 142 },
-      },
-      {
-        id: 'post-2',
-        title: 'Update Layanan EMIS GTK: Sinkronisasi Riwayat Kepegawaian & Sertifikasi',
-        category: 'Kepegawaian (GTK)',
-        body: 'Bagi seluruh Guru dan Tenaga Kependidikan (GTK) Madrasah, silakan periksa kembali kesesuaian riwayat mengajar, jadwal pelajaran, dan dokumen SK pada akun EMIS GTK masing-masing.\n\nKoordinasikan dengan admin madrasah jika ditemukan perbedaan data NPK atau NUPTK.',
-        attachmentUrl: 'https://emisgtk.kemenag.go.id',
-        isPinned: false,
-        createdAt: '2026-12-25T14:20:00+07:00',
-        reactions: { '👍': 129, '❤️': 54, '📌': 83 },
-      },
-      {
-        id: 'post-3',
-        title: 'Panduan Persiapan PDUM & Verifikasi Data Calon Peserta Ujian',
-        category: 'Pendataan Pendidikan Madrasah',
-        body: 'Menjelang pelaksanaan Asesmen Madrasah tahun ajaran berjalan, satuan pendidikan diimbau memantau kesiapan data di portal PDUM.\n\nPeriksa ejaan nama lengkap, tempat/tanggal lahir, dan nama orang tua sesuai ijazah sebelumnya/akta kelahiran agar penulisan ijazah nanti tidak mengalami kendala.',
-        attachmentUrl: 'https://pdum.kemenag.go.id',
-        isPinned: false,
-        createdAt: '2026-12-24T09:15:00+07:00',
-        reactions: { '👍': 95, '❤️': 38, '📌': 64 },
-      },
-      {
-        id: 'post-4',
-        title: 'Kabar Kemenag: Penguatan Digitalisasi Layanan Pendidikan Madrasah',
-        category: 'Kabar Kemenag',
-        body: 'Kementerian Agama terus mendorong transformasi digital di lingkungan madrasah melalui integrasi aplikasi pendataan, pelaporan, serta layanan kepegawaian satu pintu.\n\nMari dukung bersama dengan tertib administrasi dan menjaga keamanan akun resmi madrasah.',
-        attachmentUrl: 'https://pendis.kemenag.go.id',
-        isPinned: false,
-        createdAt: '2026-12-22T16:40:00+07:00',
-        reactions: { '👍': 112, '❤️': 89, '📌': 27 },
-      },
-      {
-        id: 'post-5',
-        title: 'Inspirasi GTK Kemenag: Menjaga Semangat Belajar & Keteladanan di Era Digital',
-        category: 'Inspirasi GTK Kemenag',
-        body: 'Pendidik madrasah bukan hanya pengajar ilmu, melainkan juga penjaga adab dan inspirasi bagi generasi muda.\n\nSemangat terus untuk seluruh Bapak/Ibu Guru dan Tenaga Kependidikan madrasah di seluruh Indonesia. Semoga setiap langkah dan dedikasi bernilai amal jariyah.',
-        attachmentUrl: '',
-        isPinned: false,
-        createdAt: '2026-12-20T07:30:00+07:00',
-        reactions: { '👍': 210, '❤️': 176, '📌': 45 },
-      },
-    ];
-
-    // Helper baca/tulis localStorage dengan aman
-    function loadJSON(key, fallback) {
+    function loadData() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
       } catch (e) {
-        return fallback;
+        return structuredClone(DEFAULT_DATA);
       }
     }
 
-    function saveJSON(key, value) {
+    function saveData() {
       try {
-        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast('Penyimpanan browser penuh atau dibatasi.');
+        showToast('Gagal menyimpan ke browser.');
       }
     }
 
-    // State Aplikasi
-    let posts = loadJSON(STORAGE_KEYS.POSTS, INITIAL_POSTS);
-    if (!Array.isArray(posts) || posts.length === 0) {
-      posts = [...INITIAL_POSTS];
-    }
-    let isFollowing = loadJSON(STORAGE_KEYS.FOLLOW, false);
-    let bookmarks = loadJSON(STORAGE_KEYS.BOOKMARKS, []);
-    let userReactions = loadJSON(STORAGE_KEYS.USER_REACTIONS, {});
-    let activeCategory = 'Semua';
-    let searchQuery = '';
-    let activeTab = 'feed';
+    let state = loadData();
+    let currentView = 'dashboard';
 
-    // Format tanggal bahasa Indonesia
-    function formatTanggal(iso) {
-      try {
-        return new Intl.DateTimeFormat('id-ID', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        }).format(new Date(iso));
-      } catch (e) {
-        return iso;
-      }
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     }
 
-    // Escape HTML untuk keamanan teks user
     function escapeHTML(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -433,448 +291,559 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Toast Notification
     let toastTimer = null;
-    function showToast(message) {
+    function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 2400);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    // Salin teks ke clipboard (kompatibel di iframe/local file)
-    function copyToClipboard(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Teks & tautan berhasil disalin!');
-      } catch (e) {
-        showToast('Gagal menyalin teks.');
-      }
-      document.body.removeChild(ta);
+    function updateSidebarProfile() {
+      document.getElementById('sbMadrasah').textContent = state.profil.nama;
+      document.getElementById('sbKamad').textContent = state.profil.kamad;
     }
 
-    // Update Tombol Ikuti
-    function renderFollowButton() {
-      const btn = document.getElementById('followBtn');
-      const label = document.getElementById('followerLabel');
-      if (isFollowing) {
-        btn.textContent = 'Mengikuti ✓';
-        btn.className = 'shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all active:scale-95 bg-white/20 text-white border border-white/40 hover:bg-white/30';
-        label.textContent = '75 rb+ pengikut (Anda mengikuti)';
-      } else {
-        btn.textContent = 'Ikuti';
-        btn.className = 'shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-all active:scale-95 bg-wa-green text-slate-900 hover:bg-emerald-300 shadow-sm';
-        label.textContent = '75 rb pengikut';
-      }
+    function setActiveMenu(view) {
+      currentView = view;
+      const titles = {
+        dashboard: 'Dashboard Madrasah',
+        profil: 'Profil Madrasah',
+        kom: 'KOM & P5RA',
+        erkam: 'EDM & e-RKAM',
+        ekinerja: 'E-Kinerja & SIMPATIKA',
+        sop: 'SOP & PKKM',
+        ppdbm: 'PPDBM 2026/2027',
+        slide: 'Slide Rapat',
+      };
+      document.getElementById('pageTitle').textContent = titles[view] || 'Dashboard Madrasah';
+
+      document.querySelectorAll('.menu-btn').forEach((btn) => {
+        const active = btn.dataset.view === view;
+        btn.className = active
+          ? 'menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all bg-kemenag-gold text-kemenag-dark shadow-sm'
+          : 'menu-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-100 hover:bg-white/10 transition-all';
+      });
+
+      // Tutup sidebar di mobile
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
+
+      renderView();
     }
 
-    // Render Chip Kategori
-    function renderCategoryChips() {
-      const wrap = document.getElementById('categoryChips');
-      wrap.innerHTML = CATEGORIES.map((cat) => {
-        const active = activeCategory === cat;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-            class="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-all ${
-              active
-                ? 'bg-wa-dark text-white border-wa-dark shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-wa-dark'
-            }"
-          >
-            ${escapeHTML(cat)}
-          </button>
-        `;
-      }).join('');
+    function renderView() {
+      const main = document.getElementById('mainContent');
+      if (currentView === 'dashboard') main.innerHTML = renderDashboard();
+      else if (currentView === 'profil') main.innerHTML = renderProfil();
+      else if (currentView === 'kom') main.innerHTML = renderKom();
+      else if (currentView === 'erkam') main.innerHTML = renderErkam();
+      else if (currentView === 'ekinerja') main.innerHTML = renderEkinerja();
+      else if (currentView === 'sop') main.innerHTML = renderSop();
+      else if (currentView === 'ppdbm') main.innerHTML = renderPpdbm();
+      else if (currentView === 'slide') main.innerHTML = renderSlide();
     }
 
-    // Isi dropdown kategori di form Admin
-    function initAdminCategorySelect() {
-      const sel = document.getElementById('postCategory');
-      sel.innerHTML = CATEGORIES.filter((c) => c !== 'Semua')
-        .map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`)
-        .join('');
-    }
-
-    // Template Kartu Pengumuman
-    function buildPostCardHTML(post) {
-      const catStyle = CATEGORY_STYLES[post.category] || CATEGORY_STYLES['Lain-lain'];
-      const isSaved = bookmarks.includes(post.id);
-      const myReacts = userReactions[post.id] || [];
-
-      const reactionsHTML = REACTION_EMOJIS.map((emoji) => {
-        const active = myReacts.includes(emoji);
-        const count = (post.reactions && post.reactions[emoji]) || 0;
-        return `
-          <button
-            type="button"
-            onclick="toggleReaction('${post.id}', '${emoji}')"
-            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold border transition-all active:scale-95 ${
-              active
-                ? 'bg-emerald-50 border-wa-teal text-wa-dark shadow-sm'
-                : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-            }"
-          >
-            <span>${emoji}</span>
-            <span>${count}</span>
-          </button>
-        `;
-      }).join('');
-
-      const attachmentHTML = post.attachmentUrl
-        ? `
-          <a
-            href="${escapeHTML(post.attachmentUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-3 flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-wa-dark hover:bg-emerald-100 transition-colors"
-          >
-            <span class="truncate">📎 Lampiran / Tautan Resmi</span>
-            <span class="shrink-0 underline">Buka →</span>
-          </a>
-        `
-        : '';
+    // ---------- VIEW: DASHBOARD ----------
+    function renderDashboard() {
+      const totalBerkas = state.checklist.length;
+      const doneBerkas = state.checklist.filter((c) => c.done).length;
+      const pctBerkas = totalBerkas ? Math.round((doneBerkas / totalBerkas) * 100) : 0;
+      const totalPagu = state.erkam.reduce((s, r) => s + Number(r.pagu || 0), 0);
+      const doneRhk = state.rhk.filter((r) => r.status === 'Selesai').length;
 
       return `
-        <article class="bg-white rounded-2xl p-4 border ${
-          post.isPinned ? 'border-wa-teal ring-1 ring-emerald-200' : 'border-slate-200'
-        } shadow-sm animate-fade">
-          <!-- Baris Badge & Bookmark -->
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${
-                post.isPinned
-                  ? `<span class="inline-flex items-center gap-1 rounded-full bg-wa-dark text-white px-2.5 py-0.5 text-[10px] font-bold">📌 Disematkan</span>`
-                  : ''
-              }
-              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${catStyle}">
-                ${escapeHTML(post.category)}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onclick="toggleBookmark('${post.id}')"
-              aria-label="${isSaved ? 'Hapus dari tersimpan' : 'Simpan pengumuman'}"
-              class="p-1.5 rounded-lg transition-colors ${
-                isSaved
-                  ? 'bg-emerald-50 text-wa-dark'
-                  : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
-              }"
-            >
-              <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-              </svg>
+        <!-- Banner Sambutan -->
+        <div class="rounded-3xl bg-gradient-to-r from-kemenag-dark via-kemenag-sidebar to-emerald-800 text-white p-6 sm:p-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-block rounded-full bg-kemenag-gold/20 border border-kemenag-gold/40 text-kemenag-gold px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">
+              Paket Lengkap Administrasi Kamad ${escapeHTML(state.profil.tahun)}
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Assalamu’alaikum, ${escapeHTML(state.profil.kamad)}
+            </h3>
+            <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+              Seluruh dokumen <strong class="text-white">${escapeHTML(state.profil.nama)}</strong> Tahun Pelajaran <strong class="text-white">${escapeHTML(state.profil.tahun)}</strong> terhubung otomatis dengan Profil Madrasah, siap cetak PDF maupun ekspor data JSON.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="setActiveMenu('profil')" class="rounded-xl bg-kemenag-gold hover:bg-kemenag-goldHover text-kemenag-dark px-4 py-2.5 text-xs font-extrabold shadow-sm transition-colors">
+              ✎ Isi Profil Madrasah
+            </button>
+            <button onclick="setActiveMenu('kom')" class="rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2.5 text-xs font-bold transition-colors">
+              Buka KOM &amp; P5RA →
             </button>
           </div>
+        </div>
 
-          <!-- Judul & Tanggal -->
-          <h3 class="text-[15px] sm:text-base font-extrabold text-slate-900 leading-snug">
-            ${escapeHTML(post.title)}
-          </h3>
-          <p class="text-[11px] text-slate-400 mt-1 font-medium">
-            ${formatTanggal(post.createdAt)}
-          </p>
-
-          <!-- Isi Teks -->
-          <p class="mt-2.5 text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHTML(post.body)}</p>
-
-          ${attachmentHTML}
-
-          <!-- Baris Reaksi & Bagikan -->
-          <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              ${reactionsHTML}
+        <!-- 4 Kartu Statistik -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kelengkapan Berkas</p>
+            <p class="text-2xl font-extrabold text-kemenag-dark">${doneBerkas} / ${totalBerkas}</p>
+            <p class="text-xs text-slate-500">${pctBerkas}% siap supervisi</p>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-kemenag-dark rounded-full transition-all" style="width:${pctBerkas}%"></div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button
-                type="button"
-                onclick="copyPost('${post.id}')"
-                class="rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
-                title="Salin teks"
-              >
-                Salin
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Pagu e-RKAM</p>
+            <p class="text-2xl font-extrabold text-kemenag-dark">${formatRupiah(totalPagu)}</p>
+            <p class="text-xs text-slate-500">${state.erkam.length} kegiatan teranggarkan</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Progres E-Kinerja</p>
+            <p class="text-2xl font-extrabold text-kemenag-dark">${doneRhk} / ${state.rhk.length} RHK</p>
+            <p class="text-xs text-slate-500">Kamad, Waka &amp; Guru</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pendaftar PPDBM</p>
+            <p class="text-2xl font-extrabold text-kemenag-dark">${state.ppdbm.length} Siswa</p>
+            <p class="text-xs text-slate-500">Siap cetak kartu peserta</p>
+          </div>
+        </div>
+
+        <!-- Grid Bawah: Akses Cepat & Checklist Supervisi -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Akses Cepat -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+            <h4 class="text-base font-extrabold text-kemenag-dark">Akses Cepat Modul Madrasah</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="setActiveMenu('kom')" class="text-left rounded-2xl border border-slate-200 hover:border-kemenag-dark hover:bg-emerald-50/40 p-4 transition-all space-y-1">
+                <span class="inline-block rounded bg-emerald-100 text-kemenag-dark text-[10px] font-extrabold px-2 py-0.5">01</span>
+                <p class="text-sm font-extrabold text-slate-900">KOM &amp; P5RA</p>
+                <p class="text-xs text-slate-500">Editor Bab I–IV, struktur kurikulum &amp; lembar pengesahan.</p>
               </button>
-              <button
-                type="button"
-                onclick="shareWhatsApp('${post.id}')"
-                class="rounded-lg px-3 py-1.5 text-xs font-bold bg-wa-green/20 text-wa-dark hover:bg-wa-green/40 transition-colors"
-              >
-                Bagikan WA
+              <button onclick="setActiveMenu('erkam')" class="text-left rounded-2xl border border-slate-200 hover:border-kemenag-dark hover:bg-emerald-50/40 p-4 transition-all space-y-1">
+                <span class="inline-block rounded bg-emerald-100 text-kemenag-dark text-[10px] font-extrabold px-2 py-0.5">02</span>
+                <p class="text-sm font-extrabold text-slate-900">EDM &amp; e-RKAM</p>
+                <p class="text-xs text-slate-500">Anggaran BOS Reguler, Kinerja &amp; Komite berbasis 8 SNP.</p>
+              </button>
+              <button onclick="setActiveMenu('ekinerja')" class="text-left rounded-2xl border border-slate-200 hover:border-kemenag-dark hover:bg-emerald-50/40 p-4 transition-all space-y-1">
+                <span class="inline-block rounded bg-emerald-100 text-kemenag-dark text-[10px] font-extrabold px-2 py-0.5">03</span>
+                <p class="text-sm font-extrabold text-slate-900">E-Kinerja &amp; SIMPATIKA</p>
+                <p class="text-xs text-slate-500">Tracker RHK, status capaian &amp; bukti dukung GTK.</p>
+              </button>
+              <button onclick="setActiveMenu('sop')" class="text-left rounded-2xl border border-slate-200 hover:border-kemenag-dark hover:bg-emerald-50/40 p-4 transition-all space-y-1">
+                <span class="inline-block rounded bg-emerald-100 text-kemenag-dark text-[10px] font-extrabold px-2 py-0.5">04</span>
+                <p class="text-sm font-extrabold text-slate-900">SOP &amp; PKKM/PKG</p>
+                <p class="text-xs text-slate-500">5 SOP inti madrasah &amp; instrumen skor otomatis 1–4.</p>
               </button>
             </div>
           </div>
-        </article>
+
+          <!-- Checklist Supervisi -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+            <h4 class="text-base font-extrabold text-kemenag-dark mb-4">Checklist Supervisi Pengawas Madrasah</h4>
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              ${state.checklist.map((item) => `
+                <label class="flex items-center gap-3 rounded-xl border px-3.5 py-2.5 cursor-pointer transition-all ${
+                  item.done ? 'bg-emerald-50 border-emerald-200 text-kemenag-dark' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                }">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist(${item.id})" class="w-4 h-4 accent-kemenag-dark rounded" />
+                  <span class="text-xs sm:text-[13px] font-semibold">${escapeHTML(item.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
       `;
     }
 
-    // Urutkan: pinned di paling atas, lalu terbaru
-    function sortPosts(list) {
-      return [...list].sort((a, b) => {
-        if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
-        return new Date(b.createdAt) - new Date(a.createdAt);
-      });
-    }
+    window.toggleChecklist = function (id) {
+      const item = state.checklist.find((c) => c.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveData();
+      renderView();
+    };
 
-    // Render Feed Utama
-    function renderFeed() {
-      const wrap = document.getElementById('feedList');
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = sortPosts(posts).filter((p) => {
-        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
-        const matchQ =
-          !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.body.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        wrap.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-            <p class="text-sm font-bold text-slate-700">Pengumuman tidak ditemukan</p>
-            <p class="text-xs text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
-          </div>
-        `;
-        return;
-      }
-      wrap.innerHTML = filtered.map(buildPostCardHTML).join('');
-    }
-
-    // Render Tab Tersimpan
-    function renderSaved() {
-      const wrap = document.getElementById('savedList');
-      const badge = document.getElementById('savedBadge');
-      const savedPosts = sortPosts(posts).filter((p) => bookmarks.includes(p.id));
-
-      if (savedPosts.length > 0) {
-        badge.textContent = savedPosts.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-
-      if (savedPosts.length === 0) {
-        wrap.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-            <p class="text-sm font-bold text-slate-700">Belum ada siaran tersimpan</p>
-            <p class="text-xs text-slate-500 mt-1">Tekan ikon bookmark di kartu pengumuman untuk menyimpannya di sini.</p>
-          </div>
-        `;
-        return;
-      }
-      wrap.innerHTML = savedPosts.map(buildPostCardHTML).join('');
-    }
-
-    // Render Daftar Kelola Admin
-    function renderAdminList() {
-      const wrap = document.getElementById('adminPostList');
-      const count = document.getElementById('adminPostCount');
-      const sorted = sortPosts(posts);
-      count.textContent = `${sorted.length} siaran`;
-
-      if (sorted.length === 0) {
-        wrap.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Belum ada pengumuman.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = sorted
-        .map(
-          (p) => `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-slate-800 truncate">
-                ${p.isPinned ? '📌 ' : ''}${escapeHTML(p.title)}
-              </p>
-              <p class="text-[11px] text-slate-500 truncate">
-                ${escapeHTML(p.category)} • ${formatTanggal(p.createdAt)}
-              </p>
+    // ---------- VIEW: PROFIL MADRASAH ----------
+    function renderProfil() {
+      const p = state.profil;
+      return `
+        <form onsubmit="saveProfil(event)" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-kemenag-dark">Identitas Resmi Madrasah</h3>
+              <p class="text-xs text-slate-500">Perubahan di sini otomatis terhubung ke seluruh dokumen dan sidebar.</p>
             </div>
-            <button
-              type="button"
-              onclick="deletePost('${p.id}')"
-              class="shrink-0 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 text-xs font-bold transition-colors"
-            >
-              Hapus
+            <button type="button" onclick="window.print()" class="no-print rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 text-xs font-bold">Cetak</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Madrasah</label>
+              <input id="pfNama" value="${escapeHTML(p.nama)}" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Madrasah</label>
+              <input id="pfKamad" value="${escapeHTML(p.kamad)}" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NIP Kepala Madrasah</label>
+              <input id="pfNip" value="${escapeHTML(p.nip)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tahun Pelajaran</label>
+              <input id="pfTahun" value="${escapeHTML(p.tahun)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NSM</label>
+              <input id="pfNsm" value="${escapeHTML(p.nsm)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NPSN</label>
+              <input id="pfNpsn" value="${escapeHTML(p.npsn)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap</label>
+              <input id="pfAlamat" value="${escapeHTML(p.alamat)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-kemenag-dark focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="rounded-xl bg-kemenag-dark hover:bg-emerald-800 text-white px-6 py-2.5 text-sm font-bold shadow-sm">
+              Simpan Profil
             </button>
           </div>
-        `
-        )
-        .join('');
+        </form>
+      `;
     }
 
-    // Render Semua Tampilan
-    function renderAll() {
-      renderFollowButton();
-      renderCategoryChips();
-      renderFeed();
-      renderSaved();
-      renderAdminList();
-    }
-
-    // ========= AKSI INTERAKTIF =========
-    window.selectCategory = function (cat) {
-      activeCategory = cat;
-      renderCategoryChips();
-      renderFeed();
-    };
-
-    window.toggleReaction = function (postId, emoji) {
-      const post = posts.find((p) => p.id === postId);
-      if (!post) return;
-      if (!post.reactions) post.reactions = { '👍': 0, '❤️': 0, '📌': 0 };
-      const current = userReactions[postId] || [];
-      const exists = current.includes(emoji);
-
-      if (exists) {
-        userReactions[postId] = current.filter((e) => e !== emoji);
-        post.reactions[emoji] = Math.max(0, (post.reactions[emoji] || 0) - 1);
-      } else {
-        userReactions[postId] = [...current, emoji];
-        post.reactions[emoji] = (post.reactions[emoji] || 0) + 1;
-      }
-
-      saveJSON(STORAGE_KEYS.POSTS, posts);
-      saveJSON(STORAGE_KEYS.USER_REACTIONS, userReactions);
-      renderFeed();
-      renderSaved();
-    };
-
-    window.toggleBookmark = function (postId) {
-      const exists = bookmarks.includes(postId);
-      if (exists) {
-        bookmarks = bookmarks.filter((id) => id !== postId);
-        showToast('Dihapus dari Tersimpan.');
-      } else {
-        bookmarks.push(postId);
-        showToast('Pengumuman disimpan ke tab Tersimpan.');
-      }
-      saveJSON(STORAGE_KEYS.BOOKMARKS, bookmarks);
-      renderFeed();
-      renderSaved();
-    };
-
-    window.copyPost = function (postId) {
-      const post = posts.find((p) => p.id === postId);
-      if (!post) return;
-      const text = `${post.title}\n[${post.category}]\n\n${post.body}${
-        post.attachmentUrl ? `\n\nLampiran: ${post.attachmentUrl}` : ''
-      }\n\nIkuti saluran UPDATE SEPUTAR MADRASAH:\n${WHATSAPP_CHANNEL_URL}`;
-      copyToClipboard(text);
-    };
-
-    window.shareWhatsApp = function (postId) {
-      const post = posts.find((p) => p.id === postId);
-      if (!post) return;
-      const text = `*${post.title}*\n_${post.category}_\n\n${post.body}${
-        post.attachmentUrl ? `\n\nLampiran: ${post.attachmentUrl}` : ''
-      }\n\nSaluran UPDATE SEPUTAR MADRASAH:\n${WHATSAPP_CHANNEL_URL}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    };
-
-    window.deletePost = function (postId) {
-      posts = posts.filter((p) => p.id !== postId);
-      bookmarks = bookmarks.filter((id) => id !== postId);
-      delete userReactions[postId];
-      saveJSON(STORAGE_KEYS.POSTS, posts);
-      saveJSON(STORAGE_KEYS.BOOKMARKS, bookmarks);
-      saveJSON(STORAGE_KEYS.USER_REACTIONS, userReactions);
-      renderAll();
-      showToast('Pengumuman berhasil dihapus.');
-    };
-
-    // Navigasi Tab Bawah
-    function switchTab(tab) {
-      activeTab = tab;
-      document.getElementById('view-feed').classList.toggle('hidden', tab !== 'feed');
-      document.getElementById('view-saved').classList.toggle('hidden', tab !== 'saved');
-      document.getElementById('view-admin').classList.toggle('hidden', tab !== 'admin');
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const isActive = btn.dataset.tab === tab;
-        btn.classList.toggle('text-wa-dark', isActive);
-        btn.classList.toggle('font-bold', isActive);
-        btn.classList.toggle('text-slate-500', !isActive);
-        btn.classList.toggle('font-semibold', !isActive);
-        const indicator = btn.querySelector('.nav-indicator');
-        if (indicator) indicator.classList.toggle('hidden', !isActive);
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ========= EVENT LISTENERS =========
-    document.getElementById('followBtn').addEventListener('click', () => {
-      isFollowing = !isFollowing;
-      saveJSON(STORAGE_KEYS.FOLLOW, isFollowing);
-      renderFollowButton();
-      showToast(isFollowing ? 'Berhasil mengikuti UPDATE SEPUTAR MADRASAH!' : 'Berhenti mengikuti saluran.');
-    });
-
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderFeed();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderFeed();
-    });
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById('adminForm').addEventListener('submit', (e) => {
+    window.saveProfil = function (e) {
       e.preventDefault();
-      const title = document.getElementById('postTitle').value.trim();
-      const category = document.getElementById('postCategory').value;
-      const body = document.getElementById('postBody').value.trim();
-      const attachmentUrl = document.getElementById('postLink').value.trim();
-      const isPinned = document.getElementById('postPinned').checked;
+      state.profil.nama = document.getElementById('pfNama').value.trim();
+      state.profil.kamad = document.getElementById('pfKamad').value.trim();
+      state.profil.nip = document.getElementById('pfNip').value.trim();
+      state.profil.tahun = document.getElementById('pfTahun').value.trim();
+      state.profil.nsm = document.getElementById('pfNsm').value.trim();
+      state.profil.npsn = document.getElementById('pfNpsn').value.trim();
+      state.profil.alamat = document.getElementById('pfAlamat').value.trim();
+      saveData();
+      updateSidebarProfile();
+      showToast('Profil Madrasah berhasil disimpan!');
+    };
 
-      if (!title || !body) {
-        showToast('Judul dan isi pengumuman wajib diisi.');
-        return;
-      }
+    // ---------- VIEW: KOM & P5RA ----------
+    function renderKom() {
+      return `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-kemenag-dark">Kurikulum Operasional Madrasah (KOM) &amp; P5RA</h3>
+              <p class="text-xs text-slate-500">${escapeHTML(state.profil.nama)} • Tahun Pelajaran ${escapeHTML(state.profil.tahun)}</p>
+            </div>
+            <button onclick="window.print()" class="no-print rounded-xl bg-kemenag-gold text-kemenag-dark px-4 py-2 text-xs font-extrabold">Cetak / PDF</button>
+          </div>
+          <form onsubmit="saveKom(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Visi Madrasah</label>
+              <textarea id="komVisi" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">${escapeHTML(state.kom.visi)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Misi Madrasah</label>
+              <textarea id="komMisi" rows="4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">${escapeHTML(state.kom.misi)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tema Proyek P5RA (${escapeHTML(state.profil.tahun)})</label>
+              <input id="komP5ra" value="${escapeHTML(state.kom.temaP5RA)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <button type="submit" class="no-print rounded-xl bg-kemenag-dark text-white px-5 py-2.5 text-xs font-bold">Simpan KOM &amp; P5RA</button>
+          </form>
+        </div>
+      `;
+    }
 
-      const newPost = {
-        id: 'post-' + Date.now(),
-        title,
-        category,
-        body,
-        attachmentUrl,
-        isPinned,
-        createdAt: new Date().toISOString(),
-        reactions: { '👍': 1, '❤️': 0, '📌': isPinned ? 1 : 0 },
-      };
+    window.saveKom = function (e) {
+      e.preventDefault();
+      state.kom.visi = document.getElementById('komVisi').value;
+      state.kom.misi = document.getElementById('komMisi').value;
+      state.kom.temaP5RA = document.getElementById('komP5ra').value;
+      saveData();
+      showToast('Dokumen KOM & P5RA tersimpan!');
+    };
 
-      posts.unshift(newPost);
-      saveJSON(STORAGE_KEYS.POSTS, posts);
-      e.target.reset();
-      renderAll();
-      switchTab('feed');
-      showToast('Siaran baru berhasil diterbitkan!');
+    // ---------- VIEW: EDM & e-RKAM ----------
+    function renderErkam() {
+      const total = state.erkam.reduce((s, r) => s + Number(r.pagu || 0), 0);
+      return `
+        <div class="space-y-6">
+          <form onsubmit="addErkam(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">SNP</label>
+              <input id="ekSnp" required placeholder="Contoh: Standar Sarpras" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan</label>
+              <input id="ekKeg" required placeholder="Pengadaan LCD Proyektor" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Sumber &amp; Pagu (Rp)</label>
+              <input id="ekPagu" type="number" required placeholder="5000000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <button type="submit" class="rounded-xl bg-kemenag-dark text-white px-4 py-2.5 text-xs font-bold">+ Tambah Kegiatan</button>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-kemenag-dark">Rencana Kegiatan &amp; Anggaran Madrasah (e-RKAM)</h3>
+              <span class="rounded-full bg-emerald-100 text-kemenag-dark px-3 py-1 text-xs font-extrabold">Total: ${formatRupiah(total)}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold">
+                  <tr>
+                    <th class="px-4 py-3">SNP</th>
+                    <th class="px-4 py-3">Kegiatan</th>
+                    <th class="px-4 py-3">Sumber</th>
+                    <th class="px-4 py-3 text-right">Pagu</th>
+                    <th class="px-4 py-3 text-center no-print">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.erkam.map((r) => `
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-kemenag-dark">${escapeHTML(r.snp)}</td>
+                      <td class="px-4 py-3">${escapeHTML(r.kegiatan)}</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold">${escapeHTML(r.sumber)}</span></td>
+                      <td class="px-4 py-3 text-right font-bold">${formatRupiah(r.pagu)}</td>
+                      <td class="px-4 py-3 text-center no-print">
+                        <button onclick="deleteErkam(${r.id})" class="text-rose-600 hover:underline font-bold">Hapus</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addErkam = function (e) {
+      e.preventDefault();
+      state.erkam.push({
+        id: Date.now(),
+        snp: document.getElementById('ekSnp').value.trim(),
+        kegiatan: document.getElementById('ekKeg').value.trim(),
+        sumber: 'BOS Reguler',
+        pagu: Number(document.getElementById('ekPagu').value || 0),
+      });
+      saveData();
+      renderView();
+      showToast('Kegiatan e-RKAM ditambahkan!');
+    };
+
+    window.deleteErkam = function (id) {
+      state.erkam = state.erkam.filter((r) => r.id !== id);
+      saveData();
+      renderView();
+    };
+
+    // ---------- VIEW: E-KINERJA & SIMPATIKA ----------
+    function renderEkinerja() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-kemenag-dark">Tracker RHK E-Kinerja &amp; SIMPATIKA</h3>
+              <p class="text-xs text-slate-500">Klik tombol status untuk memperbarui progres RHK secara langsung.</p>
+            </div>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${state.rhk.map((r) => `
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-kemenag-dark bg-emerald-100 px-2 py-0.5 rounded">${escapeHTML(r.peran)}</span>
+                  <p class="text-sm font-bold text-slate-800 mt-1">${escapeHTML(r.indikator)}</p>
+                  <p class="text-xs text-slate-500">Target: ${escapeHTML(r.target)}</p>
+                </div>
+                <button onclick="toggleRhk(${r.id})" class="shrink-0 rounded-full px-4 py-1.5 text-xs font-bold ${
+                  r.status === 'Selesai' ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'
+                }">
+                  ${r.status === 'Selesai' ? '✓ Selesai' : 'Proses'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.toggleRhk = function (id) {
+      const r = state.rhk.find((x) => x.id === id);
+      if (!r) return;
+      r.status = r.status === 'Selesai' ? 'Proses' : 'Selesai';
+      saveData();
+      renderView();
+    };
+
+    // ---------- VIEW: SOP & PKKM ----------
+    function renderSop() {
+      const avg = (state.sop.reduce((s, x) => s + x.skor, 0) / state.sop.length).toFixed(2);
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-kemenag-dark">5 SOP Inti &amp; Instrumen Skor PKKM</h3>
+              <p class="text-xs text-slate-500">Atur skor penilaian 1–4 pada setiap komponen SOP.</p>
+            </div>
+            <span class="rounded-full bg-kemenag-dark text-kemenag-gold px-4 py-1.5 text-xs font-extrabold">Rata-rata: ${avg} / 4.00</span>
+          </div>
+          <div class="space-y-3">
+            ${state.sop.map((s, i) => `
+              <div class="rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-500">${escapeHTML(s.kode)}</span>
+                  <p class="text-sm font-bold text-slate-800">${escapeHTML(s.nama)}</p>
+                </div>
+                <select onchange="updateSopScore(${i}, this.value)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white">
+                  ${[1, 2, 3, 4].map((v) => `<option value="${v}" ${s.skor === v ? 'selected' : ''}>Skor ${v}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.updateSopScore = function (idx, val) {
+      state.sop[idx].skor = Number(val);
+      saveData();
+      renderView();
+    };
+
+    // ---------- VIEW: PPDBM ----------
+    function renderPpdbm() {
+      return `
+        <div class="space-y-6">
+          <form onsubmit="addPpdbm(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Calon Siswa</label>
+              <input id="ppNama" required placeholder="Nama lengkap sesuai akta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Asal RA/TK</label>
+              <input id="ppAsal" required placeholder="RA Perwanida" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <button type="submit" class="rounded-xl bg-kemenag-dark text-white px-4 py-2.5 text-xs font-bold">+ Daftar Siswa</button>
+          </form>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h3 class="text-sm font-extrabold text-kemenag-dark mb-3">Daftar Calon Peserta Didik (${state.ppdbm.length} Siswa)</h3>
+            ${state.ppdbm.length === 0 ? `<p class="text-xs text-slate-500">Belum ada pendaftar PPDBM.</p>` : `
+              <ul class="divide-y divide-slate-100">
+                ${state.ppdbm.map((s, i) => `
+                  <li class="py-2.5 flex items-center justify-between text-xs">
+                    <div><strong class="text-slate-800">${i + 1}. ${escapeHTML(s.nama)}</strong> <span class="text-slate-500">(${escapeHTML(s.asal)})</span></div>
+                    <button onclick="deletePpdbm(${s.id})" class="text-rose-600 font-bold">Hapus</button>
+                  </li>
+                `).join('')}
+              </ul>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addPpdbm = function (e) {
+      e.preventDefault();
+      state.ppdbm.push({
+        id: Date.now(),
+        nama: document.getElementById('ppNama').value.trim(),
+        asal: document.getElementById('ppAsal').value.trim(),
+      });
+      saveData();
+      renderView();
+      showToast('Pendaftar PPDBM berhasil ditambahkan!');
+    };
+
+    window.deletePpdbm = function (id) {
+      state.ppdbm = state.ppdbm.filter((x) => x.id !== id);
+      saveData();
+      renderView();
+    };
+
+    // ---------- VIEW: SLIDE RAPAT ----------
+    function renderSlide() {
+      return `
+        <div class="rounded-3xl bg-kemenag-dark text-white p-8 sm:p-12 shadow-xl space-y-6 text-center">
+          <span class="inline-block rounded-full bg-kemenag-gold text-kemenag-dark px-4 py-1 text-xs font-extrabold uppercase">Slide Presentasi Rapat Dinas</span>
+          <h3 class="text-2xl sm:text-4xl font-extrabold">${escapeHTML(state.profil.nama)}</h3>
+          <p class="text-emerald-200 text-sm sm:text-base max-w-xl mx-auto">${escapeHTML(state.kom.visi)}</p>
+          <div class="pt-4 text-xs text-kemenag-gold font-bold">
+            Kepala Madrasah: ${escapeHTML(state.profil.kamad)} • Tahun Pelajaran ${escapeHTML(state.profil.tahun)}
+          </div>
+          <button onclick="window.print()" class="no-print mt-4 rounded-xl bg-white/15 hover:bg-white/25 px-5 py-2.5 text-xs font-bold">
+            Cetak Slide (PDF)
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------- EVENT LISTENERS GLOBAL ----------
+    document.querySelectorAll('.menu-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveMenu(btn.dataset.view));
     });
 
-    // Inisialisasi saat halaman dimuat
-    initAdminCategorySelect();
-    renderAll();
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.toggle('hidden');
+    });
+    document.getElementById('sidebarOverlay').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
+    });
+
+    // Export JSON
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `administrasi-kamad-${state.profil.nama.toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh!');
+    });
+
+    // Import JSON
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...structuredClone(DEFAULT_DATA), ...JSON.parse(reader.result) };
+          saveData();
+          updateSidebarProfile();
+          renderView();
+          showToast('Data JSON berhasil dipulihkan!');
+        } catch (err) {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset Data dengan Modal
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = structuredClone(DEFAULT_DATA);
+      saveData();
+      updateSidebarProfile();
+      renderView();
+      document.getElementById('resetModal').classList.add('hidden');
+      showToast('Data dikembalikan ke bawaan.');
+    });
+
+    // Inisialisasi
+    updateSidebarProfile();
+    renderView();
   </script>
 </body>
 </html>
